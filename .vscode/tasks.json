@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Extract",
+      "type": "shell",
+
+      "command": "/bin/bash extract-ods.bash ${input:selectDir} ${input:promptSuffix}",
+      "options": {
+        "cwd": "." //"${workspaceFolder}"
+      },
+
+      "presentation": {
+        "echo": false,
+        "reveal": "silent",
+        "close": true
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "selectDir",
+      "type": "command",
+
+      "command": "extension.commandvariable.pickStringRemember",
+      "args": {
+        "description": "Which ods file to extract?",
+        "options": [
+          ["Use previous", "${remember:srcSubDir}"],
+          ["Pick directory", "${pickFile:srcSubDir}"]
+        ],
+        "default": null,
+        "pickFile": {
+          "srcSubDir": {
+            "description": "Which file?",
+            "include": "test-data/*.ods",
+            "showDirs": false,
+            "keyRemember": "srcSubDir"
+          }
+        }
+      }
+    },
+    {
+      "id": "promptSuffix",
+      "type": "promptString",
+      "default": "",
+      "description": "The suffix of the output directory.",
+      "password": false
+    }
+  ]
+}

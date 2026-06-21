@@ -1,0 +1,24 @@
+{
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "time sheets",
+      "type": "debugpy",
+      "request": "launch",
+
+      "module": "time-sheets",
+      "args": [
+        "--region", "SN",
+        "--destination", "test-data",
+        // "--target", "05-2026",
+        "--log-level", "debug",
+        "--rollover", "off",
+        "--force"
+      ],
+      "cwd": "${workspaceFolder}"
+    },
+  ]
+}
