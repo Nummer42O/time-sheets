@@ -649,4 +649,5 @@ class DocumentHelper:
 
     @staticmethod
     def _isStringCell(cell: od.Element) -> bool:
-        return cell.attributes[(OFFICENS, "value-type")] == "string"
+        officeNsValueType: str | None = cell.attributes.get((OFFICENS, "value-type"), None)
+        return officeNsValueType is not None and officeNsValueType == "string"
