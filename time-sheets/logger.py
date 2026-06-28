@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 
 import logging
+import sys
 
 
 DEFAULT_LOG_LEVEL = logging.INFO
@@ -19,7 +20,7 @@ def argToLogLevel(arg: str) -> int:
     return level
 
 def makeLogger(level: int) -> logging.Logger:
-    streamHandler = logging.StreamHandler()
+    streamHandler = logging.StreamHandler(sys.stderr)
     streamHandler.setLevel(level)
     streamHandler.setFormatter(
         logging.Formatter('[%(asctime)s|%(levelname)s] %(filename)s:%(funcName)s:%(lineno)s: %(message)s')
@@ -27,5 +28,6 @@ def makeLogger(level: int) -> logging.Logger:
 
     logger = logging.getLogger("time-sheets")
     logger.addHandler(streamHandler)
+    logger.setLevel(level)
 
     return logger
