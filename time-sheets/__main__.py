@@ -43,48 +43,54 @@ def main() -> int:
     #       are indexed from 1.
     nrRows = len(currentMonthDates)
     for rowNumber, date in enumerate(currentMonthDates, HEADER_OFFSET):
-        logger.debug(f"{rowNumber} ({100.0 * (rowNumber - HEADER_OFFSET) / nrRows: 6.2f}%): {date}")
+        logger.info(f"row = {rowNumber} ({100.0 * (rowNumber - HEADER_OFFSET) / nrRows: 6.2f}%): {date}")
         row = dh.makeRowBase(date)
         ignoreThisDay = False
 
         if not dh.isInCurrentMonth(date):
+            logger.debug("Getting previous months entries.")
             ignoreThisDay = dh.putPreviousMonthValues(row, date)
         else:
+            logger.debug("Preparing current months value entries.")
             ignoreThisDay = dh.putCurrentMonthValues(row, date)
 
         if ignoreThisDay:
+            logger.debug("Current day is ignored with dummy 8h value.")
             dh.putDummyTotal(row)
         else:
+            logger.debug("Generating totals formula")
             dh.putTotalFormula(row, rowNumber)
 
         if (date <= lastSunday):
             if (dh.isWeekWorkHoursRow(date)):
+                logger.debug("Generating the weeks hours formula.")
                 dh.putWeekWorkHours(row, rowNumber)
             elif (dh.isWeekOvertimeRow(date)):
+                logger.debug("Generating the weeks overtime formula.")
                 dh.putWeekOvertime(row, rowNumber)
             elif (dh.isOverallOvertimeRow(date)):
                 previousSundayIndex = rowNumber - 7
 
                 if (previousSundayIndex >= HEADER_OFFSET):
+                    logger.debug("Generating the overall overtime formula.")
                     dh.putOverallOvertime(row, rowNumber)
                 else:
+                    logger.debug("Generating the overall overtime formula from rollover.")
                     dh.putOverallOvertimeWithRollover(row, rowNumber, rolloverTime)
 
         table.addElement(row)
 
     dh.save()
-    ##################################### TMP #####################################
-    with dh._currentFilePath.with_suffix(".xml").open("wb") as contentXml:
-        contentXml.write(dh._currentFile.contentxml())
-    ###############################################################################
-
     return 0
 
 if __name__ == "__main__":
-    try:
-        sys.exit(main())
-    except AssertionError as error:
-        raise error
-    except Exception as error:
-        print("Error:", error, file=sys.stderr)
-        sys.exit(1)
+    if (getattr(sys, "gettrace", lambda: None)() is None):
+        try:
+            sys.exit(main())
+        except AssertionError as error:
+            raise error
+        except Exception as error:
+            print("Error:", error, file=sys.stderr)
+            sys.exit(1)
+    else:
+        main()
