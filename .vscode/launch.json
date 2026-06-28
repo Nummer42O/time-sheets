@@ -11,11 +11,8 @@
 
       "module": "time-sheets",
       "args": [
-        "--region", "SN",
         "--destination", "test-data",
-        // "--target", "05-2026",
         "--log-level", "debug",
-        "--rollover", "off",
         "--force"
       ],
       "cwd": "${workspaceFolder}"
