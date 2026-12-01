@@ -22,6 +22,8 @@ def main() -> int:
     rolloverTime = args.rolloverTime
     if (rolloverTime is None and dh.hasPreviousMonth()):
         rolloverTime = dh.getRolloverTime()
+    if rolloverTime is None:
+        rolloverTime = EQ_TIME_VALUE_NULL
     logger.debug(f"{rolloverTime = }")
     assert rolloverTime is not None
 
@@ -43,7 +45,7 @@ def main() -> int:
     #       are indexed from 1.
     nrRows = len(currentMonthDates)
     for rowNumber, date in enumerate(currentMonthDates, HEADER_OFFSET):
-        logger.info(f"row = {rowNumber} ({100.0 * (rowNumber - HEADER_OFFSET) / nrRows: 6.2f}%): {date}")
+        logger.info(f"row = {rowNumber} ({100.0 * (rowNumber - HEADER_OFFSET + 1) / nrRows: 6.2f}%): {date}")
         row = dh.makeRowBase(date)
         ignoreThisDay = False
 
