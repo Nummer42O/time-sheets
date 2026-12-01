@@ -28,9 +28,13 @@ NUMBERSTYLE_SUFFIX = "-number-style"
 # column indices
 (
     COLUMN_INDEX_WEEKDAY, COLUMN_INDEX_DATE, COLUMN_INDEX_START_TIME,
-    COLUMN_INDEX_END_TIME, COLUMN_INDEX_BREAK_TIME, COLUMN_INDEX_LABELS,
-    COLUMN_INDEX_SUMMARY
-) = range(7)
+    COLUMN_INDEX_END_TIME, COLUMN_INDEX_BREAK_TIME
+) = range(5)
+# NOTE: this works around TableRows having different ammounts of TableCells
+#       when some of them are marked as spanning multiple columns
+COLUMN_INDEX_TOTAL_TIME = -3
+COLUMN_INDEX_LABELS = -2
+COLUMN_INDEX_SUMMARY = -1
 
 # additional namespaces
 CALCEXTNS = "urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0"

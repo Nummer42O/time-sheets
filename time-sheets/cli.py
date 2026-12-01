@@ -7,6 +7,7 @@ import argparse
 import re
 import holidays as hd
 import datetime as dt
+from dateutil import relativedelta as rd
 
 from typing import cast
 
@@ -63,6 +64,13 @@ class RolloverTimeAction(argparse.Action):
         )
 
 def monthAndYearToDate(argument: str) -> dt.date:
+    try:
+        monthDiff = int(argument)
+    except ValueError:
+        pass
+    else:
+        return dt.date.today() + rd.relativedelta(months=monthDiff)
+
     return dt.datetime.strptime(
         argument, "%m-%Y"
     ).date()

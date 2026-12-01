@@ -81,9 +81,9 @@ class DocumentHelper:
             self._holidays = {}
 
         self._makeTemplates()
+        self._previousFile = self._getPreviousMonthsDocument()
 
     def getPreviousMonthInfos(self, firstRelevantDay: dt.date):
-        self._previousFile = self._getPreviousMonthsDocument()
         if (self._previousFile is not None):
             self._previousMonthRows = self._getPreviousMonthRows(firstRelevantDay)
         else:
@@ -144,8 +144,12 @@ class DocumentHelper:
 
             return self._isStringCell(cells[0])
         else:
-            for _ in range(3):
-                row.addElement(self._makeElmFrom(self._naTextCell))
+            row.addElement(self._makeElmFrom(
+                self._naTextCell,
+                [
+                    (TABLENS, "number-columns-repeated", "3")
+                ]
+            ))
 
             return True
 
@@ -632,7 +636,9 @@ class DocumentHelper:
         #       however, there can be columnspans
 
         tableRows: list[od.Element] = self._previousFile.getElementsByType(table.TableRow)
-        for row in tableRows[::-1]:
+        # NOTE: this little hack inverts the what remains of the list when you
+        #       leave out the first element
+        for row in tableRows[:0:-1]:
             cells: list[od.Element] = row.getElementsByType(table.TableCell)
 
             dateCell = cells[COLUMN_INDEX_DATE]
@@ -642,8 +648,10 @@ class DocumentHelper:
                 continue
 
             date = self._fromString(dateString)
-            if (date >= firstRelevantDay):
-                previousMonthRows[date] = cells[2:5] # start, end, break
+            startCell = cells[COLUMN_INDEX_START_TIME]
+            if (date >= firstRelevantDay and
+                (TABLENS, "number-columns-repeated") not in startCell.attributes):
+                previousMonthRows[date] = cells[COLUMN_INDEX_START_TIME:COLUMN_INDEX_BREAK_TIME+1] # start, end, break
 
         return previousMonthRows
 
