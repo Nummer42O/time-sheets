@@ -109,10 +109,15 @@ class DocumentHelper:
 
         return documentTable
 
+    @staticmethod
+    def getPrevMonthNumber(monthNumber: int) -> int:
+        return (monthNumber - 2) % 12 + 1;
+
     def getCurrentMonthDates(self) -> list[dt.date]:
         return [
             date for date in self._calendar.itermonthdates(self._today.year, self._today.month)
-            if (date.month <= self._today.month)
+            if (date.month == self._today.month or
+                date.month == self.getPrevMonthNumber(self._today.month))
         ]
 
     def getLastSunday(self, monthDates: list[dt.date]) -> dt.date:

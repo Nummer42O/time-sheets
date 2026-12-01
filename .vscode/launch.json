@@ -11,7 +11,9 @@
 
       "module": "time-sheets",
       "args": [
-        "--destination", "test-data",
+        "--destination", "test",
+        "--region", "SN",
+        "--base-name", "Arbeitszeit",
         "--log-level", "debug",
         "--force"
       ],

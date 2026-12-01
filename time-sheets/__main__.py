@@ -22,6 +22,8 @@ def main() -> int:
     rolloverTime = args.rolloverTime
     if (rolloverTime is None and dh.hasPreviousMonth()):
         rolloverTime = dh.getRolloverTime()
+    if rolloverTime is None:
+        rolloverTime = EQ_TIME_VALUE_NULL
     logger.debug(f"{rolloverTime = }")
     assert rolloverTime is not None
 
