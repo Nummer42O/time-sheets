@@ -43,7 +43,7 @@ def main() -> int:
     #       are indexed from 1.
     nrRows = len(currentMonthDates)
     for rowNumber, date in enumerate(currentMonthDates, HEADER_OFFSET):
-        logger.info(f"row = {rowNumber} ({100.0 * (rowNumber - HEADER_OFFSET) / nrRows: 6.2f}%): {date}")
+        logger.info(f"row = {rowNumber} ({100.0 * (rowNumber - HEADER_OFFSET + 1) / nrRows: 6.2f}%): {date}")
         row = dh.makeRowBase(date)
         ignoreThisDay = False
 
